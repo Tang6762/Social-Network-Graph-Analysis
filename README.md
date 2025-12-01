@@ -34,7 +34,7 @@ Project-PartA/
 #### 1. Clone and Setup
 ```bash
 # Clone the repository (if applicable)
-git clone <repository-url>
+git clone https://github.com/Abdullah-Noman56/Network-Analysis-Dijkstra-AStar-DP.git
 cd Project-PartA
 
 # Ensure data files are in the data/ directory
