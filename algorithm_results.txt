@@ -1,0 +1,27 @@
+===== Algorithm Comparison Results =====
+
+Dijkstra Algorithm:
+  Execution Time: 215.703000 ms
+  Shortest Distance: 107
+  Path Length: 9 nodes
+  Path (Names): Christopher Kelly -> Tiffany Gomez -> Sarah West -> Brandy Pace -> Lacey Anderson -> Adam Walker -> Kathy Gill -> Thomas Barnes -> Joy Lopez
+  Path (IDs): 0 -> 5159 -> 26156 -> 21402 -> 6364 -> 35204 -> 13486 -> 24939 -> 1000
+
+A* Algorithm:
+  Execution Time: 190.445000 ms
+  Shortest Distance: 107
+  Path Length: 9 nodes
+  Path (Names): Christopher Kelly -> Tiffany Gomez -> Sarah West -> Brandy Pace -> Lacey Anderson -> Adam Walker -> Kathy Gill -> Thomas Barnes -> Joy Lopez
+  Path (IDs): 0 -> 5159 -> 26156 -> 21402 -> 6364 -> 35204 -> 13486 -> 24939 -> 1000
+
+Comparison:
+  Time Difference: 25.258000 ms
+  A* is 11.7096% faster than Dijkstra
+
+========================================
+Graph Statistics:
+  Total Nodes: 40000
+  Nodes with Labels: 40000
+  Source: Christopher Kelly [0]
+  Target: Joy Lopez [1000]
+========================================
