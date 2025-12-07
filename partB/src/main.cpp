@@ -62,7 +62,7 @@ int main() {
         int maxLength = result.first;
         std::vector<int> path = result.second;
         
-        std::cout << "✓ Algorithm completed in " << utils::formatTime(timeTaken) << "\n";
+        std::cout << "Algorithm completed in " << utils::formatTime(timeTaken) << "\n";
         std::cout << "Maximum path length: " << maxLength << " nodes\n";
         
         // Step 5: Display results
@@ -93,16 +93,20 @@ int main() {
                 0, maxNode);
             
             if (graph.hasInfluenceScore(startNode)) {
-                std::pair<int, std::vector<int>> specificResult = analyzer.findLongestPathFromNode(startNode);
-                int length = specificResult.first;
-                std::vector<int> specificPath = specificResult.second;
-                
-                std::cout << "\nLongest path from " << graph.getNodeLabel(startNode) 
-                         << " [" << startNode << "]:\n";
-                std::cout << "Length: " << length << " nodes\n";
-                
-                if (!specificPath.empty()) {
-                    utils::printPathDetails(specificPath, graph);
+                try {
+                    std::pair<int, std::vector<int>> specificResult = analyzer.findLongestPathFromNode(startNode);
+                    int length = specificResult.first;
+                    std::vector<int> specificPath = specificResult.second;
+                    
+                    std::cout << "\nLongest path from " << graph.getNodeLabel(startNode) 
+                             << " [" << startNode << "]:\n";
+                    std::cout << "Length: " << length << " nodes\n";
+                    
+                    if (!specificPath.empty()) {
+                        utils::printPathDetails(specificPath, graph);
+                    }
+                } catch (const std::exception& e) {
+                    std::cerr << "Error finding path from node " << startNode << ": " << e.what() << std::endl;
                 }
             } else {
                 std::cout << "Node " << startNode << " does not have an influence score.\n";
@@ -159,7 +163,7 @@ int main() {
         }
         
     } catch (const std::exception& e) {
-        std::cerr << "\n❌ Error: " << e.what() << std::endl;
+        std::cerr << "\nError: " << e.what() << std::endl;
         return 1;
     }
     

@@ -22,6 +22,10 @@ int InfluenceAnalyzer::dfs(int node) {
     }
     
     // Mark as visiting for cycle detection
+    if (inStack[node]) {
+        // Detected a cycle - shouldn't happen in strictly increasing influence paths
+        return 1;
+    }
     inStack[node] = true;
     
     int currentInfluence = graph.getInfluenceScore(node);
@@ -34,12 +38,6 @@ int InfluenceAnalyzer::dfs(int node) {
         
         // Check if influence is strictly increasing
         if (neighborInfluence > currentInfluence) {
-            // Cycle detection
-            if (inStack[neighbor]) {
-                // This shouldn't happen in a strictly increasing path
-                continue;
-            }
-            
             int neighborLength = dfs(neighbor);
             if (neighborLength + 1 > maxLength) {
                 maxLength = neighborLength + 1;
@@ -125,9 +123,18 @@ std::pair<int, std::vector<int>> InfluenceAnalyzer::findLongestPathFromNode(int 
     // Reset DP for this node and its reachable nodes
     int n = graph.getNumNodes();
     
-    // Reset only necessary parts (for efficiency)
-    std::function<void(int)> resetSubgraph = [&](int node) {
-        if (dp[node] == -1) return;
+    // Use iterative approach instead of recursive to avoid stack overflow
+    std::vector<bool> toReset(n, false);
+    std::queue<int> nodesToReset;
+    
+    if (dp[startNode] != -1) {
+        nodesToReset.push(startNode);
+        toReset[startNode] = true;
+    }
+    
+    while (!nodesToReset.empty()) {
+        int node = nodesToReset.front();
+        nodesToReset.pop();
         
         dp[node] = -1;
         nextNode[node] = -1;
@@ -135,13 +142,12 @@ std::pair<int, std::vector<int>> InfluenceAnalyzer::findLongestPathFromNode(int 
         inStack[node] = false;
         
         for (int neighbor : graph.getNeighbors(node)) {
-            if (dp[neighbor] != -1) {
-                resetSubgraph(neighbor);
+            if (dp[neighbor] != -1 && !toReset[neighbor]) {
+                nodesToReset.push(neighbor);
+                toReset[neighbor] = true;
             }
         }
-    };
-    
-    resetSubgraph(startNode);
+    }
     
     // Run DFS from start node
     int length = dfs(startNode);

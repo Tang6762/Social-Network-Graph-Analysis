@@ -24,6 +24,12 @@ int utils::getIntegerInput(const std::string& prompt, int minValue, int maxValue
         std::cout << prompt;
         std::getline(std::cin, input);
         
+        // Check for empty input (user just pressed Enter)
+        if (input.empty()) {
+            std::cout << "Please enter a value." << std::endl;
+            continue;
+        }
+        
         std::stringstream ss(input);
         if (ss >> value && ss.eof()) {
             if (value >= minValue && value <= maxValue) {
@@ -73,7 +79,7 @@ void utils::printPathDetails(const std::vector<int>& path, const GraphDP& graph)
         if (i < path.size() - 1) {
             int nextNode = path[i + 1];
             int diff = graph.getInfluenceScore(nextNode) - graph.getInfluenceScore(node);
-            std::cout << "  →  (+" << diff << ")";
+            std::cout << "  -> (+" << diff << ")";
         }
         std::cout << std::endl;
     }
@@ -125,7 +131,7 @@ void utils::printInfluenceDistribution(const GraphDP& graph, int bins) {
         // Bar chart
         int barLength = static_cast<int>(50.0 * binCounts[i] / maxCount);
         for (int j = 0; j < barLength; j++) {
-            std::cout << "█";
+            std::cout << "#";
         }
         std::cout << std::endl;
     }
@@ -150,7 +156,7 @@ double utils::measureAlgorithmTime(std::function<void()> algorithm) {
 
 std::string utils::formatTime(double seconds) {
     if (seconds < 0.001) {
-        return std::to_string(seconds * 1000000) + " µs";
+        return std::to_string(seconds * 1000000) + " us";
     } else if (seconds < 1.0) {
         return std::to_string(seconds * 1000) + " ms";
     } else {
