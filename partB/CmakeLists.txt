@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.10)
+project(InfluenceAnalysisPartB)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Set output directories
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+
+# Add executable
+add_executable(PartB
+    src/GraphDP.cpp
+    src/InfluenceAnalyzer.cpp
+    src/utils.cpp
+    src/main.cpp
+)
+
+# Include directories
+target_include_directories(PartB PRIVATE src)
+
+# For Windows, link additional libraries if needed
+if(WIN32)
+    # No special libraries needed for basic functionality
+endif()
